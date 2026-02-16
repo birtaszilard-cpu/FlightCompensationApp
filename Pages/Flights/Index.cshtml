@@ -1,0 +1,78 @@
+@page
+@model FlightCompensationApp.Pages_Flights.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].FlightNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].FlightDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].DepartureAirport)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].ArrivalAirport)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].DelayMinutes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].IsCancelled)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].DelayReason)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight[0].DistanceKm)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Flight) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FlightNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FlightDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DepartureAirport.City)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ArrivalAirport.City)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DelayMinutes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsCancelled)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DelayReason.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DistanceKm)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

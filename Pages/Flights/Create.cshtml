@@ -1,0 +1,66 @@
+@page
+@model FlightCompensationApp.Pages_Flights.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Flight</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Flight.FlightNumber" class="control-label"></label>
+                <input asp-for="Flight.FlightNumber" class="form-control" />
+                <span asp-validation-for="Flight.FlightNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.FlightDate" class="control-label"></label>
+                <input asp-for="Flight.FlightDate" class="form-control" />
+                <span asp-validation-for="Flight.FlightDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.DepartureAirportId" class="control-label"></label>
+                <select asp-for="Flight.DepartureAirportId" class ="form-control" asp-items="ViewBag.DepartureAirportId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.ArrivalAirportId" class="control-label"></label>
+                <select asp-for="Flight.ArrivalAirportId" class ="form-control" asp-items="ViewBag.ArrivalAirportId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.DelayMinutes" class="control-label"></label>
+                <input asp-for="Flight.DelayMinutes" class="form-control" />
+                <span asp-validation-for="Flight.DelayMinutes" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Flight.IsCancelled" /> @Html.DisplayNameFor(model => model.Flight.IsCancelled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.DelayReasonId" class="control-label"></label>
+                <select asp-for="Flight.DelayReasonId" class ="form-control" asp-items="ViewBag.DelayReasonId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Flight.DistanceKm" class="control-label"></label>
+                <input asp-for="Flight.DistanceKm" class="form-control" />
+                <span asp-validation-for="Flight.DistanceKm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
