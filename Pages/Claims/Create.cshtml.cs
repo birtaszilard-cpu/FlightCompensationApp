@@ -33,7 +33,6 @@ namespace FlightCompensationApp.Pages.Claims
                 return Page();
             }
 
-            // 1) Luăm zborul selectat + datele “oficiale”
             var flight = await _context.Flights
                 .Include(f => f.DepartureAirport)
                 .Include(f => f.ArrivalAirport)
@@ -47,10 +46,8 @@ namespace FlightCompensationApp.Pages.Claims
                 return Page();
             }
 
-            // 2) Auto-validare: comparăm “reported” cu “official”
             bool matchesCancelled = Claim.ReportedCancelled == flight.IsCancelled;
 
-            // dacă flight.DelayMinutes e null, considerăm 0 ca să putem compara
             int officialDelay = flight.DelayMinutes ?? 0;
             bool matchesDelay = Claim.ReportedDelayMinutes == officialDelay;
 
@@ -63,9 +60,7 @@ namespace FlightCompensationApp.Pages.Claims
 
             Claim.Status = autoValidated ? ClaimStatus.AutoValidated : ClaimStatus.PendingVerification;
 
-            // 3) Calcul compensație (simplificat – după regulile “distance buckets”)
-            //    Plătim doar dacă: (a) cancelled OR (b) delay >= 180 minute
-            //    (poți rafina ulterior cu excepții / extraordinary circumstances)
+
             bool eligible = flight.IsCancelled || officialDelay >= 180;
 
             if (!eligible)
@@ -74,7 +69,6 @@ namespace FlightCompensationApp.Pages.Claims
             }
             else
             {
-                // bucket după distanță
                 int distance = flight.DistanceKm;
 
                 if (distance <= 1500)
@@ -85,7 +79,6 @@ namespace FlightCompensationApp.Pages.Claims
                     Claim.CalculatedCompensationEur = 600;
             }
 
-            // 4) Salvăm
             _context.Claims.Add(Claim);
             await _context.SaveChangesAsync();
 
@@ -94,7 +87,7 @@ namespace FlightCompensationApp.Pages.Claims
 
         private void PopulateDropdowns()
         {
-            // util: afișăm în dropdown un text mai descriptiv decât doar FlightNumber
+
             ViewData["FlightId"] = new SelectList(
                 _context.Flights.AsNoTracking().OrderByDescending(f => f.FlightDate),
                 "Id",

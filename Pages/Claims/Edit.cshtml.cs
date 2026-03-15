@@ -37,7 +37,6 @@ namespace FlightCompensationApp.Pages.Claims
                 return Page();
             }
 
-            // atașăm și salvăm
             _context.Attach(Claim).State = EntityState.Modified;
 
             try
