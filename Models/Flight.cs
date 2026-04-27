@@ -13,12 +13,13 @@ namespace FlightCompensationApp.Models
         [DataType(DataType.Date)]
         public DateTime FlightDate { get; set; }
 
+
         [Display(Name = "Departure Airport")]
-        public int DepartureAirportId { get; set; }
+        public int? DepartureAirportId { get; set; }
         public Airport? DepartureAirport { get; set; }
 
         [Display(Name = "Arrival Airport")]
-        public int ArrivalAirportId { get; set; }
+        public int? ArrivalAirportId { get; set; }
         public Airport? ArrivalAirport { get; set; }
 
         [Range(0, 2000)]
@@ -27,6 +28,7 @@ namespace FlightCompensationApp.Models
 
         [Display(Name = "Cancelled")]
         public bool IsCancelled { get; set; }
+
 
         [Display(Name = "Delay Reason")]
         public int? DelayReasonId { get; set; }
@@ -37,4 +39,3 @@ namespace FlightCompensationApp.Models
         public int DistanceKm { get; set; }
     }
 }
-

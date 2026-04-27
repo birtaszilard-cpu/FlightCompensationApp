@@ -1,0 +1,104 @@
+﻿@page
+@model FlightCompensationApp.Pages.CheckModel
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+    <div class="card shadow-lg p-4" style="width: 500px; border-radius: 15px;">
+
+        <h3 class="text-center mb-4">✈️ Flight Compensation Checker</h3>
+
+        <form method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Departure Airport (IATA)</label>
+                <input asp-for="DepartureAirport" class="form-control" placeholder="e.g. OTP" />
+                <span asp-validation-for="DepartureAirport" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Arrival Airport (IATA)</label>
+                <input asp-for="ArrivalAirport" class="form-control" placeholder="e.g. CDG" />
+                <span asp-validation-for="ArrivalAirport" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Flight Number</label>
+                <input asp-for="FlightNumber" class="form-control" placeholder="e.g. 1545" />
+                <span asp-validation-for="FlightNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Flight Date</label>
+                <input asp-for="FlightDate" type="date" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">What issue did you encounter?</label>
+                <select asp-for="IssueType" id="issueType" class="form-select">
+                    <option value="">-- Select --</option>
+                    <option value="delay">Flight delayed</option>
+                    <option value="cancelled">Flight cancelled</option>
+                </select>
+                <span asp-validation-for="IssueType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3" id="delayField" style="display:none;">
+                <label class="form-label">Delay duration (minutes)</label>
+                <input asp-for="DelayMinutesInput" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Reason</label>
+                <select asp-for="DelayReasonInput" class="form-select">
+                    <option value="">-- Select --</option>
+                    <option>Technical issues</option>
+                    <option>Weather conditions</option>
+                    <option>Strike</option>
+                    <option>ATC slots</option>
+                    <option>No information</option>
+                </select>
+                <span asp-validation-for="DelayReasonInput" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" onclick="showLoading()">
+                Check Compensation
+            </button>
+
+        </form>
+
+        <div id="loading" style="display:none; text-align:center; margin-top:20px;">
+            <div class="spinner-border text-primary"></div>
+            <p>Checking your flight...</p>
+        </div>
+
+        @if (Model.ResultMessage != null)
+        {
+            <div class="alert mt-4 @(Model.IsEligible ? "alert-success" : "alert-danger")">
+                @Model.ResultMessage
+            </div>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const issueType = document.getElementById("issueType");
+            const delayField = document.getElementById("delayField");
+
+            if (issueType) {
+                issueType.addEventListener("change", function () {
+                    if (this.value === "delay") {
+                        delayField.style.display = "block";
+                    } else {
+                        delayField.style.display = "none";
+                    }
+                });
+            }
+        });
+    </script>
+}

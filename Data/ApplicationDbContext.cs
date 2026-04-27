@@ -15,6 +15,8 @@ namespace FlightCompensationApp.Data
         public DbSet<Flight> Flights { get; set; }
         public DbSet<Claim> Claims { get; set; }
 
+        public DbSet<CheckHistory> CheckHistories { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
